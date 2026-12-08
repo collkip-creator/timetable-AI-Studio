@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Open teacher mobile sync and keep pairing available",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": ["Teacher Mobile Sync workspace", "QR pairing", "teacher-specific timetable publishing", "device revocation"],
+    "description": "Verifies the existing desktop workflow for pairing teachers and publishing their read-only timetable remains available after notification delivery is removed.",
+    "steps": ["Open Teacher Mobile Sync", "Select an active teacher", "Review the pairing QR workflow and paired device controls"],
+    "expected": "The pairing and device management workflow remains usable and does not require notification sign-in."
+  },
+  {
+    "name": "Save local reminder preferences in the teacher portal",
+    "viewport": "mobile",
+    "covers": ["teacher-controlled notification preferences", "local preferences persistence", "web portal native-only explanation"],
+    "description": "Verifies teachers can change reminder preferences without signing into AppDeploy or registering for push delivery.",
+    "steps": ["Open the teacher timetable portal", "Change the before-lesson reminder to 15 minutes", "Save preferences", "Reload the portal and review the selected value"],
+    "expected": "The preference remains stored on the device and the portal explains that reliable background reminders require the Android APK."
+  },
+  {
+    "name": "Use the cached timetable while offline",
+    "viewport": "mobile",
+    "covers": ["offline cached timetable", "read-only teacher timetable", "no notification server dependency"],
+    "description": "Verifies a previously paired teacher can continue to view the locally cached timetable without internet access.",
+    "setup": ["Pair a teacher phone and allow its timetable snapshot to be cached"],
+    "steps": ["Disconnect the device from the internet", "Open the teacher timetable portal", "Review the current week's lessons and reminder preferences"],
+    "expected": "The saved timetable and local reminder preferences remain visible; no notification API request is required."
+  },
+  {
+    "name": "Reject notification activation in a browser-only portal",
+    "viewport": "mobile",
+    "covers": ["native Android notification requirement", "permission guardrail", "no browser push fallback"],
+    "description": "Verifies the hosted web portal does not pretend to provide reliable native background notifications.",
+    "steps": ["Open notification settings in the hosted teacher portal", "Select Enable notifications"],
+    "expected": "The portal explains that native local notifications require the Collkip Android APK and does not initiate AppDeploy push subscription."
+  }
+]

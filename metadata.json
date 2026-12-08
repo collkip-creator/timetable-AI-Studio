@@ -1,0 +1,5 @@
+{
+  "name": "Collkip School Timetable System",
+  "description": "School timetable planning, constraint scheduling, licensing, and teacher mobile sync system.",
+  "requestFramePermissions": []
+}
